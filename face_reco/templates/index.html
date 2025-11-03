@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Real-Time Face Recognition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="bg-rainbow text-dark">
+    <header class="bg-gradient-vibrant py-4">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold text-white">🎥 Real-Time Face Recognition</h1>
+            <p class="lead text-light">Detect and recognize faces live from your webcam! 🌟</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="live-tab" data-bs-toggle="tab" data-bs-target="#live" type="button" role="tab">Live Feed</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="manage-tab" data-bs-toggle="tab" data-bs-target="#manage" type="button" role="tab">Manage Faces</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="live" role="tabpanel">
+                <div class="row justify-content-center mt-4">
+                    <div class="col-lg-8">
+                        <div class="card shadow-lg border-0 rainbow-border">
+                            <div class="card-body text-center">
+                                <h5 class="card-title mb-3 text-primary"><i class="bi bi-camera-video"></i> Live Video Feed</h5>
+                                <img id="videoFeed" src="{{ url_for('video_feed') }}" class="img-fluid rounded mb-3 vibrant-shadow" alt="Live Video Feed">
+                                <button id="toggleBtn" class="btn btn-lg me-2 btn-vibrant-start pulse">▶️ Start Recognition</button>
+                                <small class="text-muted d-block mt-2">💡 Ensure webcam permissions are granted!</small>
+                            </div>
+                        </div>
+                        <div class="card mt-4 shadow-lg border-0 rainbow-border">
+                            <div class="card-body">
+                                <h5 class="card-title text-success"><i class="bi bi-person-check"></i> Recognized Faces</h5>
+                                <ul id="recognizedList" class="list-group list-group-flush">
+                                    <li class="list-group-item bg-light text-dark vibrant-item">👀 No faces recognized yet... Keep smiling! 😊</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="manage" role="tabpanel">
+                <div class="row justify-content-center mt-4">
+                    <div class="col-lg-8">
+                        <div class="card shadow-lg border-0 rainbow-border">
+                            <div class="card-body">
+                                <h5 class="card-title text-info"><i class="bi bi-upload"></i> Upload New Known Face</h5>
+                                <form action="/upload_face" method="post" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <input type="file" class="form-control" name="file" accept="image/*" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">📤 Upload Face</button>
+                                </form>
+                                <small class="text-muted">Upload a clear photo of a new person. Filename will be used as their name (e.g., john.jpg).</small>
+                            </div>
+                        </div>
+                        <div class="card mt-4 shadow-lg border-0 rainbow-border">
+                            <div class="card-body">
+                                <h5 class="card-title text-warning"><i class="bi bi-images"></i> Known Faces Gallery</h5>
+                                <div class="row">
+                                    {% for face in known_faces %}
+                                        <div class="col-md-4 mb-3">
+                                            <div class="card h-100">
+                                                <img src="{{ url_for('static', filename='known_faces/' + face) }}" class="card-img-top" alt="{{ face }}">
+                                                <div class="card-body text-center">
+                                                    <h6 class="card-title">{{ face.split('.')[0] }}</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                {% if not known_faces %}
+                                    <p class="text-muted">No known faces yet. Upload some!</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient-vibrant py-3 mt-5">
+        <div class="container text-center">
+            <p class="text-white">&copy; 2023 Face Recognition App. Built with Flask & OpenCV. 🎨</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let isRecognizing = false;
+        const toggleBtn = document.getElementById('toggleBtn');
+        const recognizedList = document.getElementById('recognizedList');
+
+        toggleBtn.addEventListener('click', () => {
+            isRecognizing = !isRecognizing;
+            toggleBtn.textContent = isRecognizing ? '⏹️ Stop Recognition' : '▶️ Start Recognition';
+            toggleBtn.classList.toggle('btn-vibrant-stop', isRecognizing);
+            toggleBtn.classList.toggle('btn-vibrant-start', !isRecognizing);
+            
+            if (isRecognizing) {
+                recognizedList.innerHTML = '<li class="list-group-item bg-light text-dark vibrant-item">🔍 Scanning for faces...</li>';
+            } else {
+                recognizedList.innerHTML = '<li class="list-group-item bg-light text-dark vibrant-item">⏸️ Recognition paused.</li>';
+            }
+        });
+    </script>
+</body>
+</html>

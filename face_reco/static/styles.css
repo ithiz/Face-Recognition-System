@@ -1,0 +1,67 @@
+/* Vibrant color scheme */
+.bg-rainbow {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 50%, #a8edea 75%, #fed6e3 100%);
+    min-height: 100vh;
+}
+
+.bg-gradient-vibrant {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+}
+
+.rainbow-border {
+    border: 3px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #ff9a9e, #fecfef, #a8edea, #fed6e3) border-box;
+}
+
+.vibrant-shadow {
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.5);
+}
+
+.btn-vibrant-start {
+    background: linear-gradient(45deg, #007bff, #6610f2);
+    border: none;
+    color: white;
+}
+
+.btn-vibrant-stop {
+    background: linear-gradient(45deg, #dc3545, #fd7e14);
+    border: none;
+    color: white;
+}
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.vibrant-item {
+    border-left: 5px solid #28a745;
+    transition: background-color 0.3s ease;
+}
+
+.vibrant-item:hover {
+    background-color: #f8f9fa;
+}
+
+.card {
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
